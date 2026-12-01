@@ -18,9 +18,34 @@ def insert (futbolistas):
     """
     
     jugador = input("Introduce el jugador que quieras añadir: ")
+
+    if  jugador == "" or re.search(r'[0-9@#$%&/*!?]', jugador):
+        print("El campo jugador no puede conener numeros,caracteres especiales, ni estar en blanco")
+        return
+
     equipo= input("Introduce su equipo: ")
-    goles= int(input("Introduce su numero de goles: "))
-    palmares= int(input("Introduce su numero de titulos: "))
+
+    if equipo == "" or re.search(r'[0-9@#$%&/*!?]', equipo):
+         print("El campo equipo no puede conener numeros,caracteres especiales, ni estar en blanco")
+         return
+
+    try:
+        goles = int(input("Introduce su numero de goles: "))
+        if goles < 0:
+            print("El campo goles no puede ser negativo")
+            return
+    except ValueError:
+        print("El campo goles solo puede contener numeros enteros")
+        return
+
+    try:
+        palmares = int(input("Introduce su numero de titulos: "))
+        if palmares < 0:
+            print("El campo palmares no puede ser negativo")
+            return
+    except ValueError:
+        print("El campo palmares solo puede contener numeros enteros")
+        return
     
     valores = []
     
